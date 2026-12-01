@@ -1,0 +1,32 @@
+# wrangler.toml — النشر: Cloudflare Pages فقط (Vercel لا يستطيع تشغيل ربط Workers AI).
+# البناء بمحوّل Cloudflare الرسمي (Next 14.2 — الإصدار 1.13.0 هو آخر
+# إصدار يقبل Next 14.2؛ الإصدارات الأحدث تتطلب Next ≥14.3):
+#   npm run pages:build
+# ثم النشر:
+#   npx wrangler pages deploy
+# D1 وR2 يُربطان هنا بعد إنشائهما (انظر README.md — خطوات النشر).
+
+name = "void-ai"
+compatibility_date = "2026-12-01"
+pages_build_output_dir = ".vercel/output/static"
+
+# ربط Workers AI — نماذج VOID بلا مفاتيح تعمل عبره فقط.
+# لا يوجد أي مفتاح API لأي نموذج في هذا المشروع.
+[ai]
+binding = "AI"
+
+# فعّل بعد إنشاء قاعدة D1:
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "void-db"
+# database_id = "ضع-معرّف-D1-هنا"
+
+# فعّل بعد إنشاء دلو R2:
+# [[r2_buckets]]
+# binding = "VOID_UPLOADS"
+# bucket_name = "void-uploads"
+
+# المتغيرات السرية تُضبط بأمر (لا تُكتب هنا أبداً) — للدخول فقط،
+# وليس لأي نموذج (النماذج بلا مفاتيح):
+#   npx wrangler pages secret put GOOGLE_CLIENT_SECRET
+#   npx wrangler pages secret put NEXTAUTH_SECRET
